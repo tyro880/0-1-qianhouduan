@@ -67,9 +67,21 @@ class Database:
             key = row['key']
             value = row['value']
             if key in ['pomodoro_duration', 'short_break_duration', 'long_break_duration']:
-                value = int(value)
+                try:
+                    value = int(value)
+                except (ValueError, TypeError):
+                    if key == 'pomodoro_duration':
+                        value = 25
+                    elif key == 'short_break_duration':
+                        value = 5
+                    else:
+                        value = 15
             elif key == 'opacity':
-                value = float(value)
+                try:
+                    value = float(value)
+                    value = max(0.3, min(1.0, value))
+                except (ValueError, TypeError):
+                    value = 0.85
             settings[key] = value
         return settings
 
