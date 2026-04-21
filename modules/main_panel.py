@@ -307,10 +307,11 @@ class MainPanel(QWidget):
         """)
         time_layout = QVBoxLayout(time_frame)
         time_layout.setSpacing(10)
+        time_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self._time_display = QLabel("25:00")
         self._time_display.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        time_font = QFont("Microsoft YaHei", 48, QFont.Weight.Bold)
+        time_font = QFont("Microsoft YaHei", 64, QFont.Weight.Bold)
         self._time_display.setFont(time_font)
         self._time_display.setStyleSheet("color: #FF6B6B;")
         time_layout.addWidget(self._time_display)
@@ -436,6 +437,7 @@ class MainPanel(QWidget):
                     background-color: #3D3D4F;
                     padding: 8px 15px;
                     font-size: 12px;
+                    min-width: 80px;
                 }
                 QPushButton:checked {
                     background-color: #4ECDC4;
@@ -456,6 +458,12 @@ class MainPanel(QWidget):
             slider.setFixedWidth(100)
             slider.valueChanged.connect(lambda value, nt=noise_type: self._on_volume_changed(nt, value))
             noise_layout.addWidget(slider)
+
+            volume_label = QLabel(f"{WhiteNoiseType.NAMES[noise_type]}")
+            volume_label.setStyleSheet("font-size: 11px; color: #888888;")
+            volume_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            volume_label.setFixedWidth(60)
+            noise_layout.addWidget(volume_label)
 
             audio_layout.addLayout(noise_layout)
             self._audio_buttons[noise_type] = btn
