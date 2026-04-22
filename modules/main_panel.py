@@ -613,18 +613,25 @@ class MainPanel(QWidget):
         self._audio_sliders = {}
         self._volume_labels = {}
 
+        NOISE_ICONS = {
+            WhiteNoiseType.RAIN: "💧",
+            WhiteNoiseType.CAFE: "☕",
+            WhiteNoiseType.FOREST: "🌲",
+            WhiteNoiseType.WAVE: "🌊",
+        }
+
         for noise_type in WhiteNoiseType.ALL:
             noise_layout = QHBoxLayout()
             noise_layout.setSpacing(10)
 
-            btn = QPushButton("▶")
+            icon = NOISE_ICONS.get(noise_type, "▶")
+            btn = QPushButton(icon)
             btn.setCheckable(True)
             btn.setFixedSize(35, 35)
             btn.setStyleSheet("""
                 QPushButton {
                     background-color: #3D3D4F;
-                    font-size: 16px;
-                    font-weight: bold;
+                    font-size: 18px;
                     border-radius: 10px;
                 }
                 QPushButton:checked {
