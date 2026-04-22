@@ -577,12 +577,13 @@ class MainPanel(QWidget):
                 border-radius: 10px;
             }
         """)
+        list_container.setMinimumHeight(120)
         list_container.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         list_layout = QVBoxLayout(list_container)
         list_layout.setContentsMargins(5, 5, 5, 5)
 
         self._task_list = DragListWidget()
-        self._task_list.setMinimumHeight(150)
+        self._task_list.setMinimumHeight(120)
         self._task_list.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self._task_list.order_changed.connect(self._on_task_order_changed)
         list_layout.addWidget(self._task_list)
@@ -614,7 +615,7 @@ class MainPanel(QWidget):
         self._volume_labels = {}
 
         NOISE_ICONS = {
-            WhiteNoiseType.RAIN: "💧",
+            WhiteNoiseType.RAIN: "🌧️",
             WhiteNoiseType.CAFE: "☕",
             WhiteNoiseType.FOREST: "🌲",
             WhiteNoiseType.WAVE: "🌊",
@@ -622,7 +623,7 @@ class MainPanel(QWidget):
 
         for noise_type in WhiteNoiseType.ALL:
             noise_layout = QHBoxLayout()
-            noise_layout.setSpacing(10)
+            noise_layout.setSpacing(8)
 
             icon = NOISE_ICONS.get(noise_type, "▶")
             btn = QPushButton(icon)
@@ -663,9 +664,10 @@ class MainPanel(QWidget):
             slider = QSlider(Qt.Orientation.Horizontal)
             slider.setRange(0, 100)
             slider.setValue(50)
-            slider.setMinimumWidth(150)
+            slider.setMinimumWidth(80)
+            slider.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
             slider.valueChanged.connect(lambda value, nt=noise_type: self._on_volume_changed(nt, value))
-            noise_layout.addWidget(slider)
+            noise_layout.addWidget(slider, 1)
 
             volume_value_label = QLabel("50%")
             volume_value_label.setStyleSheet("""
@@ -676,11 +678,9 @@ class MainPanel(QWidget):
                 padding: 6px 10px;
                 border-radius: 6px;
             """)
-            volume_value_label.setMinimumWidth(50)
+            volume_value_label.setMinimumWidth(45)
             volume_value_label.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignRight)
             noise_layout.addWidget(volume_value_label)
-
-            noise_layout.addStretch()
 
             audio_layout.addLayout(noise_layout)
             self._audio_buttons[noise_type] = btn
