@@ -428,12 +428,16 @@ class MainPanel(QWidget):
         self._progress_bar = CircularProgress()
         time_layout.addWidget(self._progress_bar, 0, Qt.AlignmentFlag.AlignHCenter)
 
-        spacer = QSpacerItem(20, 10, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
+        spacer = QSpacerItem(20, 20, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
         time_layout.addItem(spacer)
 
-        control_layout = QHBoxLayout()
+        control_layout = QVBoxLayout()
         control_layout.setSpacing(15)
         control_layout.setAlignment(Qt.AlignmentFlag.AlignHCenter)
+
+        start_pause_layout = QHBoxLayout()
+        start_pause_layout.setSpacing(15)
+        start_pause_layout.setAlignment(Qt.AlignmentFlag.AlignHCenter)
 
         self._start_btn = QPushButton("开始专注")
         self._start_btn.setMinimumWidth(120)
@@ -450,7 +454,7 @@ class MainPanel(QWidget):
             }
         """)
         self._start_btn.clicked.connect(self._on_start_clicked)
-        control_layout.addWidget(self._start_btn)
+        start_pause_layout.addWidget(self._start_btn)
 
         self._pause_btn = QPushButton("暂停")
         self._pause_btn.setMinimumWidth(100)
@@ -468,7 +472,7 @@ class MainPanel(QWidget):
         """)
         self._pause_btn.clicked.connect(self._on_pause_clicked)
         self._pause_btn.hide()
-        control_layout.addWidget(self._pause_btn)
+        start_pause_layout.addWidget(self._pause_btn)
 
         self._resume_btn = QPushButton("继续")
         self._resume_btn.setMinimumWidth(100)
@@ -486,7 +490,13 @@ class MainPanel(QWidget):
         """)
         self._resume_btn.clicked.connect(self._on_resume_clicked)
         self._resume_btn.hide()
-        control_layout.addWidget(self._resume_btn)
+        start_pause_layout.addWidget(self._resume_btn)
+
+        control_layout.addLayout(start_pause_layout)
+
+        skip_layout = QHBoxLayout()
+        skip_layout.setSpacing(15)
+        skip_layout.setAlignment(Qt.AlignmentFlag.AlignHCenter)
 
         self._skip_btn = QPushButton("跳过")
         self._skip_btn.setMinimumWidth(80)
@@ -503,7 +513,9 @@ class MainPanel(QWidget):
         """)
         self._skip_btn.clicked.connect(self._on_skip_clicked)
         self._skip_btn.hide()
-        control_layout.addWidget(self._skip_btn)
+        skip_layout.addWidget(self._skip_btn)
+
+        control_layout.addLayout(skip_layout)
 
         time_layout.addLayout(control_layout)
         main_layout.addWidget(time_frame)
@@ -598,11 +610,6 @@ class MainPanel(QWidget):
             noise_layout = QHBoxLayout()
             noise_layout.setSpacing(12)
 
-            name_label = QLabel(WhiteNoiseType.NAMES[noise_type])
-            name_label.setStyleSheet("font-size: 13px; color: #FFFFFF; font-weight: 500;")
-            name_label.setMinimumWidth(60)
-            noise_layout.addWidget(name_label)
-
             btn = QPushButton("▶")
             btn.setCheckable(True)
             btn.setFixedSize(35, 35)
@@ -625,6 +632,11 @@ class MainPanel(QWidget):
             """)
             btn.clicked.connect(lambda checked, nt=noise_type: self._on_audio_toggle(nt, checked))
             noise_layout.addWidget(btn)
+
+            name_label = QLabel(WhiteNoiseType.NAMES[noise_type])
+            name_label.setStyleSheet("font-size: 13px; color: #FFFFFF; font-weight: 500;")
+            name_label.setMinimumWidth(60)
+            noise_layout.addWidget(name_label)
 
             slider = QSlider(Qt.Orientation.Horizontal)
             slider.setRange(0, 100)
