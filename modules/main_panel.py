@@ -24,8 +24,8 @@ from modules.settings_window import SettingsWindow
 class CircularProgress(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setMinimumSize(200, 200)
-        self.setMaximumSize(250, 250)
+        self.setMinimumSize(220, 220)
+        self.setMaximumSize(280, 280)
         self._progress = 0.0
         self._color = QColor("#FF6B6B")
         self._bg_color = QColor("#3D3D4F")
@@ -57,8 +57,8 @@ class CircularProgress(QWidget):
         center_x = width // 2
         center_y = height // 2
         
-        radius = min(width, height) // 2 - 15
-        pen_width = 12
+        radius = min(width, height) // 2 - 20
+        pen_width = 10
         
         pen = QPen(self._bg_color, pen_width)
         pen.setCapStyle(Qt.PenCapStyle.RoundCap)
@@ -82,16 +82,16 @@ class CircularProgress(QWidget):
         
         painter.setPen(QColor("#FFFFFF"))
         
-        font = QFont("Microsoft YaHei", 36, QFont.Weight.Bold)
+        font = QFont("Microsoft YaHei", 42, QFont.Weight.Bold)
         painter.setFont(font)
-        text_rect = self.rect().adjusted(0, -20, 0, 0)
+        text_rect = self.rect()
         painter.drawText(text_rect, Qt.AlignmentFlag.AlignCenter, self._text)
         
         if self._sub_text:
-            font = QFont("Microsoft YaHei", 12)
+            font = QFont("Microsoft YaHei", 14)
             painter.setFont(font)
             painter.setPen(QColor("#AAAAAA"))
-            sub_text_rect = self.rect().adjusted(0, 50, 0, 0)
+            sub_text_rect = self.rect().adjusted(0, 60, 0, 0)
             painter.drawText(sub_text_rect, Qt.AlignmentFlag.AlignCenter, self._sub_text)
 
 
@@ -422,15 +422,18 @@ class MainPanel(QWidget):
             }
         """)
         time_layout = QVBoxLayout(time_frame)
-        time_layout.setSpacing(15)
-        time_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        time_layout.setSpacing(20)
+        time_layout.setAlignment(Qt.AlignmentFlag.AlignHCenter)
 
         self._progress_bar = CircularProgress()
-        time_layout.addWidget(self._progress_bar, 0, Qt.AlignmentFlag.AlignCenter)
+        time_layout.addWidget(self._progress_bar, 0, Qt.AlignmentFlag.AlignHCenter)
+
+        spacer = QSpacerItem(20, 10, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
+        time_layout.addItem(spacer)
 
         control_layout = QHBoxLayout()
-        control_layout.setSpacing(10)
-        control_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        control_layout.setSpacing(15)
+        control_layout.setAlignment(Qt.AlignmentFlag.AlignHCenter)
 
         self._start_btn = QPushButton("开始专注")
         self._start_btn.setMinimumWidth(120)
