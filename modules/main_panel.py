@@ -430,7 +430,7 @@ class MainPanel(QWidget):
 
         main_layout.addWidget(time_frame)
 
-        control_spacer = QSpacerItem(20, 20, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
+        control_spacer = QSpacerItem(20, 30, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
         main_layout.addItem(control_spacer)
 
         control_layout = QVBoxLayout()
@@ -577,15 +577,17 @@ class MainPanel(QWidget):
                 border-radius: 10px;
             }
         """)
+        list_container.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         list_layout = QVBoxLayout(list_container)
         list_layout.setContentsMargins(5, 5, 5, 5)
 
         self._task_list = DragListWidget()
-        self._task_list.setMinimumHeight(120)
+        self._task_list.setMinimumHeight(150)
+        self._task_list.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self._task_list.order_changed.connect(self._on_task_order_changed)
         list_layout.addWidget(self._task_list)
 
-        task_layout.addWidget(list_container)
+        task_layout.addWidget(list_container, 1)
         main_layout.addWidget(task_frame)
 
         audio_frame = QFrame()
@@ -643,18 +645,18 @@ class MainPanel(QWidget):
                 font-size: 14px;
                 color: #FFFFFF;
                 font-weight: bold;
-                background-color: rgba(78, 205, 196, 0.1);
-                padding: 5px 10px;
+                background-color: rgba(78, 205, 196, 0.15);
+                padding: 6px 12px;
                 border-radius: 6px;
             """)
             name_label.setMinimumWidth(60)
-            name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            name_label.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
             noise_layout.addWidget(name_label)
 
             slider = QSlider(Qt.Orientation.Horizontal)
             slider.setRange(0, 100)
             slider.setValue(50)
-            slider.setMinimumWidth(120)
+            slider.setMinimumWidth(150)
             slider.valueChanged.connect(lambda value, nt=noise_type: self._on_volume_changed(nt, value))
             noise_layout.addWidget(slider)
 
@@ -663,12 +665,12 @@ class MainPanel(QWidget):
                 font-size: 13px;
                 color: #4ECDC4;
                 font-weight: bold;
-                background-color: rgba(78, 205, 196, 0.1);
-                padding: 5px 8px;
+                background-color: rgba(78, 205, 196, 0.15);
+                padding: 6px 10px;
                 border-radius: 6px;
             """)
-            volume_value_label.setMinimumWidth(45)
-            volume_value_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            volume_value_label.setMinimumWidth(50)
+            volume_value_label.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignRight)
             noise_layout.addWidget(volume_value_label)
 
             noise_layout.addStretch()
