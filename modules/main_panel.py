@@ -422,14 +422,16 @@ class MainPanel(QWidget):
             }
         """)
         time_layout = QVBoxLayout(time_frame)
-        time_layout.setSpacing(20)
+        time_layout.setSpacing(0)
         time_layout.setAlignment(Qt.AlignmentFlag.AlignHCenter)
 
         self._progress_bar = CircularProgress()
         time_layout.addWidget(self._progress_bar, 0, Qt.AlignmentFlag.AlignHCenter)
 
-        spacer = QSpacerItem(20, 20, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
-        time_layout.addItem(spacer)
+        main_layout.addWidget(time_frame)
+
+        control_spacer = QSpacerItem(20, 20, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
+        main_layout.addItem(control_spacer)
 
         control_layout = QVBoxLayout()
         control_layout.setSpacing(15)
@@ -517,8 +519,10 @@ class MainPanel(QWidget):
 
         control_layout.addLayout(skip_layout)
 
-        time_layout.addLayout(control_layout)
-        main_layout.addWidget(time_frame)
+        main_layout.addLayout(control_layout)
+
+        section_spacer = QSpacerItem(20, 15, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
+        main_layout.addItem(section_spacer)
 
         task_frame = QFrame()
         task_frame.setStyleSheet("""
@@ -605,10 +609,11 @@ class MainPanel(QWidget):
 
         self._audio_buttons = {}
         self._audio_sliders = {}
+        self._volume_labels = {}
 
         for noise_type in WhiteNoiseType.ALL:
             noise_layout = QHBoxLayout()
-            noise_layout.setSpacing(12)
+            noise_layout.setSpacing(10)
 
             btn = QPushButton("▶")
             btn.setCheckable(True)
@@ -634,8 +639,16 @@ class MainPanel(QWidget):
             noise_layout.addWidget(btn)
 
             name_label = QLabel(WhiteNoiseType.NAMES[noise_type])
-            name_label.setStyleSheet("font-size: 13px; color: #FFFFFF; font-weight: 500;")
+            name_label.setStyleSheet("""
+                font-size: 14px;
+                color: #FFFFFF;
+                font-weight: bold;
+                background-color: rgba(78, 205, 196, 0.1);
+                padding: 5px 10px;
+                border-radius: 6px;
+            """)
             name_label.setMinimumWidth(60)
+            name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             noise_layout.addWidget(name_label)
 
             slider = QSlider(Qt.Orientation.Horizontal)
@@ -646,8 +659,16 @@ class MainPanel(QWidget):
             noise_layout.addWidget(slider)
 
             volume_value_label = QLabel("50%")
-            volume_value_label.setStyleSheet("font-size: 12px; color: #888888;")
-            volume_value_label.setMinimumWidth(40)
+            volume_value_label.setStyleSheet("""
+                font-size: 13px;
+                color: #4ECDC4;
+                font-weight: bold;
+                background-color: rgba(78, 205, 196, 0.1);
+                padding: 5px 8px;
+                border-radius: 6px;
+            """)
+            volume_value_label.setMinimumWidth(45)
+            volume_value_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             noise_layout.addWidget(volume_value_label)
 
             noise_layout.addStretch()
@@ -655,6 +676,7 @@ class MainPanel(QWidget):
             audio_layout.addLayout(noise_layout)
             self._audio_buttons[noise_type] = btn
             self._audio_sliders[noise_type] = slider
+            self._volume_labels[noise_type] = volume_value_label
 
         main_layout.addWidget(audio_frame)
 
@@ -888,6 +910,8 @@ class MainPanel(QWidget):
 
     def _on_volume_changed(self, noise_type: str, value: int):
         self._audio_player.set_volume(noise_type, value)
+        if noise_type in self._volume_labels:
+            self._volume_labels[noise_type].setText(f"{value}%")
 
     def _show_floating_window(self):
         if not self._floating_window:
